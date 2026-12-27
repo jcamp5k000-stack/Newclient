@@ -13,10 +13,10 @@ import android.view.View;
 import android.widget.*;
 
 public class MainActivity extends Activity {
-    private final int bg = Color.rgb(12, 12, 17);
-    private final int panel = Color.rgb(20, 20, 28);
-    private final int purple = Color.rgb(151, 93, 255);
-    private final int muted = Color.rgb(145, 143, 160);
+    private final int bg = Color.rgb(25, 12, 43);
+    private final int panel = Color.rgb(48, 24, 78);
+    private final int purple = Color.rgb(181, 112, 255);
+    private final int muted = Color.rgb(196, 174, 220);
     private LinearLayout content;
     private LinearLayout nav;
     private String active = "Home";
@@ -65,7 +65,7 @@ public class MainActivity extends Activity {
 
         ScrollView sideScroll = new ScrollView(this);
         sideScroll.setFillViewport(true);
-        sideScroll.setBackgroundColor(Color.rgb(16, 15, 22));
+        sideScroll.setBackgroundColor(Color.rgb(35, 17, 59));
         LinearLayout.LayoutParams sideParams = lp(dp(112), -1);
         root.addView(sideScroll, sideParams);
 
@@ -100,7 +100,7 @@ public class MainActivity extends Activity {
         header.setLetterSpacing(0.12f);
         main.addView(header);
         View line = new View(this);
-        line.setBackgroundColor(Color.rgb(44, 40, 55));
+        line.setBackgroundColor(Color.rgb(91, 57, 125));
         LinearLayout.LayoutParams lineP = lp(-1, dp(1));
         lineP.topMargin = dp(12);
         lineP.bottomMargin = dp(16);
@@ -134,7 +134,7 @@ public class MainActivity extends Activity {
         for (int i = 0; i < nav.getChildCount(); i++) {
             View v = nav.getChildAt(i);
             if (tab.equals(v.getTag())) {
-                v.setBackground(shape(Color.rgb(48, 34, 70), dp(10)));
+                v.setBackground(shape(Color.rgb(103, 52, 153), dp(10)));
                 ((TextView)v).setTextColor(Color.WHITE);
             } else if (v.getTag() != null) {
                 v.setBackgroundColor(Color.TRANSPARENT);
@@ -176,7 +176,7 @@ public class MainActivity extends Activity {
         TextView h = text(heading, 11, purple, true);
         h.setLetterSpacing(0.08f);
         card.addView(h);
-        TextView d = text(description, 13, Color.rgb(213, 211, 222), false);
+        TextView d = text(description, 13, Color.rgb(239, 226, 255), false);
         d.setLineSpacing(dp(3), 1f);
         LinearLayout.LayoutParams dp = lp(-1, -2);
         dp.topMargin = dp(9);
