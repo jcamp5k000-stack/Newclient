@@ -6,7 +6,7 @@
     </queries>
     <application
         android:allowBackup="true"
-        android:label="Ware Bedrock"
+        android:label="Violet Client"
         android:theme="@android:style/Theme.Material.NoActionBar"
         android:usesCleartextTraffic="false">
         <activity
