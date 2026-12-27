@@ -1,18 +1,20 @@
-# Ware Bedrock Client
+# Violet Client
 
-A dark, purple-accented Android companion UI for Minecraft Bedrock mobile.
+A purple-themed Android companion app for Minecraft Bedrock mobile.
 
-## Build
+## Build the APK
 
-Push to `main` or run **Actions → Build Android APK → Run workflow**. The workflow uses Java 21, Android SDK 36, and Gradle 8.13, then uploads `app-debug.apk` as the `ware-bedrock-debug-apk` artifact.
+Push to `main` or open **Actions → Build Android APK → Run workflow**. GitHub Actions builds a debug APK with Java 21, Android SDK 36, and Gradle 8.13. Download the `violet-client-debug-apk` artifact from the completed workflow run.
 
-## Current interface
+## Working features
 
-- Home screen with a Minecraft launch shortcut
-- Combat, Movement, Player, Render, World, and Misc category tabs
-- Spotify shortcut at the bottom of the navigation
-- Empty category screens by design: no modules are included
+- Detects whether Minecraft Bedrock is installed and displays its installed version
+- Launches Minecraft directly
+- Opens Minecraft's Android app-settings page
+- Spotify app shortcut, with Spotify Web fallback
+- Persistent app preferences: keep screen awake, compact interface, haptic feedback, and reduced motion
+- Android version and device information
 
-## Compatibility
+## Important limitation
 
-This is a companion launcher/interface, not a Minecraft game modification or injected client. It opens the Bedrock app installed on the device, so the UI does not depend on a hard-coded Minecraft game version. Spotify opens the official app when installed, otherwise its website.
+Violet is a companion app, not an injected Minecraft client or game modification. Its controls affect the Violet app only; they do not change Minecraft gameplay, combat, movement, rendering, or worlds. Actual in-game features require a supported Bedrock add-on or other authorized integration.
