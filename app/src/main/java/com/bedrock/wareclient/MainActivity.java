@@ -13,6 +13,8 @@ import android.view.Gravity;
 import android.view.WindowManager;
 import android.widget.*;
 import android.view.View;
+import android.provider.Settings;
+import android.os.Build;
 
 public class MainActivity extends Activity {
     private final int bg = Color.rgb(19, 10, 32);
@@ -87,6 +89,7 @@ public class MainActivity extends Activity {
         if (tab.equals("Home")) {
             card("WELCOME TO VIOLET", "A lightweight companion interface for Minecraft Bedrock on Android.", null, null);
             card("MINECRAFT", minecraftStatus(), "LAUNCH MINECRAFT", this::launchMinecraft);
+            card("FLOATING CLIENT", "Show the Violet quick panel over Minecraft. Android will ask you to allow display-over-other-apps access.", "ENABLE FLOATING GUI", this::enableFloatingGui);
             card("QUICK ACCESS", "Open Android's app settings for Minecraft if you need to manage permissions or storage.", "MINECRAFT APP SETTINGS", this::minecraftSettings);
         } else if (tab.equals("Features")) {
             card("APP EXPERIENCE", "These switches change Violet itself. They do not modify Minecraft or provide in-game cheats.", null, null);
@@ -144,6 +147,16 @@ public class MainActivity extends Activity {
             LinearLayout.LayoutParams bp=new LinearLayout.LayoutParams(-1,-2); bp.topMargin=dp(14); c.addView(b,bp);
             b.setOnClickListener(v->{ if(prefs.getBoolean("haptics",true)) v.performHapticFeedback(android.view.HapticFeedbackConstants.CONTEXT_CLICK); click.run(); });
         }
+    }
+
+    private void enableFloatingGui() {
+        if (Build.VERSION.SDK_INT >= 23 && !Settings.canDrawOverlays(this)) {
+            startActivity(new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:" + getPackageName())));
+            Toast.makeText(this, "Allow Violet Client to display over other apps, then return and tap Enable again.", Toast.LENGTH_LONG).show();
+            return;
+        }
+        startService(new Intent(this, FloatingClientService.class));
+        Toast.makeText(this, "Floating Violet button enabled.", Toast.LENGTH_SHORT).show();
     }
 
     private void launchMinecraft() {
