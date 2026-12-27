@@ -6,8 +6,8 @@
         <package android:name="com.spotify.music" />
     </queries>
     <application
-        android:allowBackup="true"
-        android:label="Violet Client"
+        android:allowBackup="false"
+        android:label="Aura MCPE"
         android:theme="@android:style/Theme.Material.NoActionBar"
         android:usesCleartextTraffic="false">
         <activity
