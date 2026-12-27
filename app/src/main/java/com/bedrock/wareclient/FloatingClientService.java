@@ -150,9 +150,9 @@ public class FloatingClientService extends Service {
             action("HIDE PANEL",this::removePanel);
         } else if(tab.equals("MODULES")) {
             section("COMPANION MODULES","These switches customize Relay's own panel only. They do not change Minecraft gameplay or inject into the game.");
-            toggleRow("Compact layout","Use a tighter panel layout",compactMode, v -> { compactMode=v; });
-            toggleRow("Clock display","Show a clock in the Relay panel",showClock, v -> { showClock=v; });
-            toggleRow("Status indicators","Show companion status cards",showStatus, v -> { showStatus=v; });
+            toggleRow("Compact layout","Use a tighter panel layout",compactMode, (button, checked) -> { compactMode=checked; });
+            toggleRow("Clock display","Show a clock in the Relay panel",showClock, (button, checked) -> { showClock=checked; });
+            toggleRow("Status indicators","Show companion status cards",showStatus, (button, checked) -> { showStatus=checked; renderTab("MODULES"); });
             if(showStatus) section("RELAY STATUS","Overlay active  •  Panel ready");
             if(showClock) section("SESSION","Relay companion is running");
         } else {
